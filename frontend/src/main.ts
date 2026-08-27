@@ -7,8 +7,6 @@ import MsIcon from '@/components/pure/ms-icon-font/index.vue';
 import SvgIcon from '@/components/pure/svg-icon/index.vue';
 import App from './App.vue';
 import 'github-markdown-css/github-markdown-light.css';
-// eslint-disable-next-line import/no-unresolved
-import 'virtual:svg-icons-register';
 import directive from './directive';
 import { setupI18n } from './locale';
 import router from './router';
@@ -66,6 +64,10 @@ async function bootstrap() {
   app.use(directive);
 
   app.mount('#app');
+
+  // SVG 雪碧图体积很大，首屏挂载后再异步注册，不占用关键路径带宽
+  // eslint-disable-next-line import/no-unresolved
+  import('virtual:svg-icons-register');
 }
 
 bootstrap();
