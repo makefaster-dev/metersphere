@@ -10,6 +10,24 @@
 
 <body>
   <div id="app"></div>
+  <script>
+    // 未登录访客先绘制登录页骨架，横幅图以 data URI 内联（构建时注入），
+    // 无需等待任何请求即可完成 LCP 绘制；应用挂载后 Vue 会替换为接口返回的横幅。
+    (function () {
+      try {
+        var authed = localStorage.getItem('sessionId') && localStorage.getItem('csrfToken');
+        var hash = window.location.hash;
+        var banner = '__LOGIN_BANNER_DATA_URI__';
+        if (!authed && banner.indexOf('data:') === 0 && (!hash || hash === '#/' || hash.indexOf('#/login') === 0)) {
+          document.getElementById('app').innerHTML =
+            '<div style="display:flex;align-items:center;height:100vh;min-width:1200px;overflow:hidden">' +
+            '<div style="width:800px"><img src="' + banner + '" alt="" ' +
+            'style="height:100vh;width:100%;object-fit:cover;display:block" /></div>' +
+            '<div style="flex:1"></div></div>';
+        }
+      } catch (e) { /* localStorage 不可用时保持空白 */ }
+    })();
+  </script>
   <script type="module" src="/src/main.ts"></script>
   <script>
     //解决 firefox 拖拽会自动打开新标签
