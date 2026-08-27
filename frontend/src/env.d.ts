@@ -11,6 +11,8 @@ interface ImportMetaEnv {
   readonly VITE_DEV_DOMAIN: string; // 开发环境域名
 }
 
+declare module 'virtual:svg-icons-register';
+
 declare module 'xml-beautify' {
   export default class xmlBeautify {
     beautify: (xml: string) => string;
